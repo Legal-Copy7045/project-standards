@@ -262,6 +262,13 @@ the project's own rules say so.
 
 ## 4. Working in a Claude session
 
+- Every new session starts by prompting the owner to run `/adopt-standard`, saying whether the repository's
+  `.github/standard.yaml` is missing, behind the installed standard, or current (scheduled and unattended sessions
+  don't wait: they put that line in their summary).
+- GitHub settings (the `main` ruleset requiring `ci-result`, squash-only merging with auto-merge, the `privacy` and
+  signing environments limited to main, CodeQL default setup off, a read-only workflow token) are applied by the
+  owner with `tools/apply-repo-settings.sh` on their own computer; Claude sessions have no admin rights. A new
+  repository is added to the script's list.
 - Work on the session branch. Open the PR as a **draft** early (drafts run nothing, so pushes to a draft are free).
   Before marking it ready: `python3 regression/run.py check` passes, `VERSION` and `CHANGELOG.md` are bumped, and
   if `python3 regression/run.py full-check-due` says so, a `/full-check` has run on this commit (section 3.7).

@@ -51,8 +51,8 @@ merged, releases cut (with what that means: `deploy` in repos.yaml), vulnerabili
 CodeQL status, upstreams, open PRs. Publish it as a private artifact (icon `calendar`), republished to the `report:`
 URL in `maintenance/published.yaml` of the standards repository (read it first); record a new URL there.
 
-Add the row to `maintenance/WEEKLY.md` and commit both files straight to `main` of
-Legal-Copy7045/project-standards (the only direct push this run makes; nothing else in that repository changes).
+Add the row to `maintenance/WEEKLY.md` and put both files in one PR on Legal-Copy7045/project-standards (no VERSION
+bump: records only); merge it when `ci-result` passes. Nothing else in that repository changes.
 
 ## 4. Tell the owner
 

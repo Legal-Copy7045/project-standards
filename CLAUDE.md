@@ -10,5 +10,5 @@ skills that install.sh puts in ~/.claude), maintenance/ (the weekly maintenance 
 - A change to the standard: bump VERSION (MINOR for new rules, PATCH for fixes, MAJOR when projects must change),
   add the CHANGELOG section, tag v<VERSION> after merging. Projects pin reusable workflows by that tag's commit.
 - `bash tests/run.sh` tests the kit and the scripts; run it before marking a PR ready.
-- The weekly maintenance session may commit maintenance/WEEKLY.md and maintenance/published.yaml straight to main;
-  every other change goes through a pull request.
+- Every change goes through a pull request (main requires `ci-result`). The weekly maintenance session's PR with
+  maintenance/WEEKLY.md and maintenance/published.yaml needs no VERSION bump (records only).

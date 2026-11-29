@@ -1,5 +1,11 @@
 # Owner's defaults for every project (a project's own CLAUDE.md wins where they differ)
 
+**First action in every new session:** before any other work, compare the repository's `.github/standard.yaml`
+(`standard:`) with `~/.claude/standards/VERSION` and prompt the owner, in one or two lines, to run `/adopt-standard`:
+say whether the repository is missing the standard, behind (name both versions) or current, and wait for the
+answer before starting the task. Without a repository, skip this. A scheduled or unattended session (a scheduled
+task, or a session started by another session) doesn't wait: it does its task and puts the same line in its summary.
+
 The full standard is `~/.claude/standards/STANDARD.md` (from github.com/Legal-Copy7045/project-standards). Read the
 section a task needs. It is a baseline, not a ceiling: every project must have each concept, and a project
 that already has a more advanced version of one keeps it (listed under `beyond:` in .github/standard.yaml). The essentials:
