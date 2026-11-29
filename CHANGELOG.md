@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.1] - 2026-11-29
+### Fixed
+- .gitattributes: scripts keep Unix line endings when cloned on Windows, so `apply-repo-settings.sh` runs in Git Bash.
+- apply-repo-settings.sh: the Windows instructions (Git Bash path, PowerShell).
+
 ## [1.5.0] - 2026-11-29
 ### Added
 - tools/apply-repo-settings.sh: the owner applies the GitHub settings to every repository in one run on their own

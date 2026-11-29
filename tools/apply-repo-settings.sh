@@ -3,8 +3,9 @@
 # computer, signed in to GitHub as the owner; Claude sessions have no admin rights, so they can't do this.
 #
 # One-time set-up:
-#   1. Install the GitHub CLI: macOS `brew install gh`; Windows `winget install GitHub.cli` (then use Git Bash, which
-#      comes with Git for Windows); Linux: https://cli.github.com
+#   1. Install the GitHub CLI: macOS `brew install gh`; Linux: https://cli.github.com; Windows (PowerShell):
+#      `winget install GitHub.cli`, then open a new PowerShell window. On Windows run this script with Git for
+#      Windows' bash: & "C:\Program Files\Git\bin\bash.exe" tools/apply-repo-settings.sh --dry-run
 #   2. `gh auth login` (GitHub.com, HTTPS, log in with a browser).
 #
 # Use:
