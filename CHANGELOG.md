@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.3] - 2026-11-29
+### Fixed
+- gitleaks.yml: fails with a clear error when `.gitleaks.toml` uses `[[allowlists]]`, which the pinned gitleaks
+  8.24 silently ignores (reported by HOA-Portal); STANDARD.md 1.4 says allowances go in one `[allowlist]` table.
+
 ## [1.5.2] - 2026-11-29
 ### Fixed
 - apply-repo-settings.sh: GitHub Actions can't bypass a ruleset (HTTP 422), so a repository whose workflow pushes to

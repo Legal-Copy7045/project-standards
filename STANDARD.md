@@ -78,7 +78,9 @@ The job itself is skipped for drafts, so a draft runs nothing.
   `main` only) and is checked on push to `main` only, so PR code never sees it. Reusable job:
   `privacy.yml` (`denylist: true`).
 - gitleaks: the PR's commits in `quick`; the whole history weekly. Reusable: `gitleaks.yml` (image pinned by digest;
-  `.gitleaks.toml` always read from the default branch, so a PR cannot allowlist its own leak). Synthetic test values are
+  `.gitleaks.toml` always read from the default branch, so a PR cannot allowlist its own leak). Allowances go in one
+  `[allowlist]` table (exact values or narrow regexes); the pinned gitleaks 8.24 ignores `[[allowlists]]`, and the
+  scan fails with an error if it finds one. Synthetic test values are
   allowed one by one in `.gitleaks.toml`, never by whole file.
 - Visibility does not change this: a private repository runs the same checks, so it can be made public at any time.
 
