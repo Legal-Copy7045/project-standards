@@ -26,8 +26,9 @@ set -uo pipefail
 OWNER="Legal-Copy7045"
 REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
-DIRECT_PUSH=(open-pitmaster)                       # GitHub Actions pushes to main (the nightly data build)
-GITHUB_ACTIONS_APP_ID=15368                        # the GitHub Actions app, for the bypass above
+DIRECT_PUSH=(open-pitmaster)                       # a workflow pushes to main (the nightly data build), with a
+                                                   # deploy key the ruleset lets through (GitHub Actions itself
+                                                   # can't bypass a ruleset); the script creates the key
 
 DRY=0; DENYLIST=""; ONLY=()
 while [ $# -gt 0 ]; do
@@ -51,9 +52,9 @@ step() {  # step "description" command...
   if [ "$DRY" = 1 ]; then echo "  would: $1"; return 0; fi
   if out="$("${@:2}" 2>&1)"; then echo "  ok:    $1"; else echo "  FAIL:  $1: $(echo "$out" | tail -1)"; fails=$((fails + 1)); fi
 }
-ruleset_json() {  # $1 = also let GitHub Actions bypass (1/0)
+ruleset_json() {  # $1 = also let deploy keys bypass (1/0)
   local extra=""
-  [ "$1" = 1 ] && extra=",{\"actor_id\":$GITHUB_ACTIONS_APP_ID,\"actor_type\":\"Integration\",\"bypass_mode\":\"always\"}"
+  [ "$1" = 1 ] && extra=',{"actor_id":null,"actor_type":"DeployKey","bypass_mode":"always"}'
   cat <<JSON
 {"name":"main","target":"branch","enforcement":"active",
  "conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},
@@ -71,6 +72,15 @@ environment() {  # environment repo name
   gh api "repos/$1/environments/$2/deployment-branch-policies" --jq '.branch_policies[].name' 2>/dev/null | grep -qx main && return 0
   gh api -X POST "repos/$1/environments/$2/deployment-branch-policies" -f name=main -f type=branch >/dev/null
 }
+deploy_key() {  # a write deploy key for the workflow that pushes to main; the private half goes straight into the
+  # NIGHTLY_DEPLOY_KEY secret and is deleted here, never shown. Kept when it already exists.
+  gh secret list --repo "$1" --json name --jq '.[].name' | grep -qx NIGHTLY_DEPLOY_KEY && return 0
+  local d; d="$(mktemp -d)" || return 1
+  ssh-keygen -q -t ed25519 -N "" -C "nightly push" -f "$d/key" || { rm -rf "$d"; return 1; }
+  gh repo deploy-key add "$d/key.pub" --repo "$1" --allow-write --title "nightly push (ruleset bypass)" >/dev/null &&
+    gh secret set NIGHTLY_DEPLOY_KEY --repo "$1" < "$d/key" >/dev/null
+  local rc=$?; rm -rf "$d"; return $rc
+}
 secret_set() {  # reads the file on stdin, so the terms never appear on a command line
   gh secret set PRIVACY_DENYLIST --env privacy --repo "$1" < "$DENYLIST" >/dev/null
 }
@@ -85,7 +95,11 @@ for repo in "${targets[@]}"; do
   echo "== $repo"
   gh api "repos/$repo" --jq .full_name >/dev/null 2>&1 || { echo "  skip:  not found or no access"; continue; }
   bypass=0; in_list "$name" "${DIRECT_PUSH[@]}" && bypass=1
-  step "ruleset 'main': PR, ci-result required, no force push/deletion, admins bypass$([ $bypass = 1 ] && echo ', GitHub Actions bypass')" ruleset "$repo" "$bypass"
+  before=$fails
+  if [ "$bypass" = 1 ]; then step "deploy key NIGHTLY_DEPLOY_KEY for the workflow that pushes to main" deploy_key "$repo"; fi
+  if [ "$fails" != "$before" ]; then
+    echo "  skip:  ruleset (without the deploy key the workflow that pushes to main would stop)"
+  else step "ruleset 'main': PR, ci-result required, no force push/deletion, admins bypass$([ $bypass = 1 ] && echo ', deploy keys bypass')" ruleset "$repo" "$bypass"; fi
   step "squash merge only, auto-merge on, delete branches after merge" \
     gh api -X PATCH "repos/$repo" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
       -F allow_auto_merge=true -F delete_branch_on_merge=true --silent

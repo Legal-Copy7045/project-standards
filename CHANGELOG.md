@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.2] - 2026-11-29
+### Fixed
+- apply-repo-settings.sh: GitHub Actions can't bypass a ruleset (HTTP 422), so a repository whose workflow pushes to
+  main (open-pitmaster) gets a write deploy key instead: created by the script, private half straight into the
+  NIGHTLY_DEPLOY_KEY secret, and the ruleset lets deploy keys through.
+
 ## [1.5.1] - 2026-11-29
 ### Fixed
 - .gitattributes: scripts keep Unix line endings when cloned on Windows, so `apply-repo-settings.sh` runs in Git Bash.
