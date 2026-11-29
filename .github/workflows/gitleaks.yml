@@ -31,6 +31,13 @@ jobs:
           cfg=()
           if git show "origin/${DEFAULT_BRANCH}:.gitleaks.toml" > "$RUNNER_TEMP/gitleaks.toml" 2>/dev/null; then
             cfg=(-c /config/gitleaks.toml)
+            # gitleaks before 8.25 reads only the singular [allowlist] table and silently ignores [[allowlists]].
+            case "$IMAGE" in *:v8.[0-9].*|*:v8.1[0-9].*|*:v8.2[0-4].*)
+              if grep -q '^[[:space:]]*\[\[allowlists\]\]' "$RUNNER_TEMP/gitleaks.toml"; then
+                echo "::error file=.gitleaks.toml::[[allowlists]] is ignored by this gitleaks version; put the allowances in a single [allowlist] table"
+                exit 1
+              fi ;;
+            esac
           fi
           opts=(); [ -n "$RANGE" ] && opts=(--log-opts="$RANGE")
           mkdir -p gitleaks-report && chmod 777 gitleaks-report
