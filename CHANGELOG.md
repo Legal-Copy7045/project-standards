@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0] - 2026-11-29
+### Security
+- dependabot-automerge.yml now runs after CI (`on: workflow_run` in the caller) and merges only when `ci-result`
+  passed on the PR's exact commit, checking it itself. Before, `gh pr merge --auto` merged at once wherever
+  branch protection didn't yet require `ci-result` (a Dependabot PR merged with CI failing). **Projects must replace
+  their caller with templates/.github/workflows/dependabot-automerge.yml and pin v1.3.0.**
+### Added
+- STANDARD.md 1.5 and weekly-maintenance: lock files Dependabot can't regenerate (uv / pip-compile with options)
+  stay out of Dependabot; the project's `relock:` command in .github/standard.yaml is run by the weekly maintenance.
+
 ## [1.2.2] - 2026-11-27
 ### Security
 - gitleaks.yml: the image is pinned by digest (new input `image`, must be tag@sha256:...), and `.gitleaks.toml` is

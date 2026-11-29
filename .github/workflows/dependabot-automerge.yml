@@ -1,28 +1,41 @@
-# Reusable: Dependabot pull requests merge themselves (squash) once ci-result passes, unless one of the updates is a
-# new major version (left for the weekly maintenance session to judge). Reads the update types from Dependabot's own
-# commit message, so no third-party action is needed. Needs "Allow auto-merge" on and ci-result required on main.
-# The caller grants contents: write and pull-requests: write.
+# Reusable: merges a Dependabot pull request (squash) only after its CI run finished and ci-result passed on that
+# exact commit, and never a new major version (left for the weekly maintenance session). Called from a workflow that
+# runs `on: workflow_run` of the project's CI (templates/.github/workflows/dependabot-automerge.yml), so it works even
+# before branch protection requires ci-result, runs in the default branch's context and never checks out PR code.
+# Reads the update types from Dependabot's own commit message (no third-party action). Caller grants
+# contents: write, pull-requests: write, checks: read.
 name: Dependabot auto-merge
 on:
   workflow_call:
 permissions:
   contents: write
   pull-requests: write
+  checks: read
 jobs:
   automerge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.html_url }}
           REPO: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
+          set -euo pipefail
+          pr="$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number,headRefOid,author \
+                --jq ".[] | select(.headRefOid == \"$SHA\" and (.author.login == \"app/dependabot\" or .author.login == \"dependabot[bot]\")) | .number" | head -1)"
+          [ -n "$pr" ] || { echo "No open Dependabot PR at $SHA (pushed again or closed): nothing to merge."; exit 0; }
+          result="$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=ci-result" --jq '[.check_runs[].conclusion] | if length == 0 then "missing" elif all(. == "success") then "success" else "failure" end')"
+          [ "$result" = success ] || { echo "ci-result is $result at $SHA: not merging."; exit 0; }
           msg="$(gh api "repos/$REPO/commits/$SHA" --jq .commit.message)"
           if grep -q 'update-type: version-update:semver-major' <<< "$msg"; then
-            gh pr edit "$PR" --add-label "major-update" || true
-            echo "A major update: left for review."; exit 0
+            gh pr edit "$pr" -R "$REPO" --add-label "major-update" || true
+            echo "PR #$pr is a major update: left for the weekly maintenance session."; exit 0
           fi
-          gh pr merge "$PR" --auto --squash
+          gh pr merge "$pr" -R "$REPO" --squash --match-head-commit "$SHA"
+          echo "Merged PR #$pr ($SHA) after ci-result passed."
