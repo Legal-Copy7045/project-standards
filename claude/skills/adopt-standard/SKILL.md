@@ -33,6 +33,8 @@ recorded under `exceptions:` in `.github/standard.yaml` with its reason.
   prefix: never renumber), and makes `run.py` answer the standard commands by delegating to `standard.py`.
   Move the project's regression/walkthrough/full-check skill files out of `.claude/skills/` (the global skills replace
   them); project-specific instructions go into `profile.yaml` or `regression/README.md`.
+- Add `material_paths` to `regression/profile.yaml` (this project's security and money code; STANDARD.md 3.7) and
+  make `run.py` answer `full-check-due` (vendored standard.py does).
 - Write `.github/standard.yaml` (`standard: <version>`, `beyond:`, `exceptions:`).
 - Bump VERSION and CHANGELOG. Run `python3 regression/run.py check`, then mark the PR ready.
 

@@ -24,12 +24,15 @@ that already has a more advanced version of one keeps it (listed under `beyond:`
 - A run fixes no product code; every regression includes the security audit; fix every finding with a clear fix in the
   next release unasked; ask the owner only when a fix is uncertain, weakens security, changes a legal or governance
   rule, or merges or removes pages.
+- A full check runs before a release when `regression/run.py full-check-due` says so: newest one over 7 days old, 5+
+  releases since it, material paths touched, or a major release (dependency-only maintenance releases: only the last two).
 
 ## Weekly maintenance (section 5)
 - A Monday scheduled session runs `/weekly-maintenance` across all projects: maintenance releases, upstream pins,
   major updates judged, one weekly report for the owner. Keep `.github/upstreams.yaml` current in every project.
 
 ## Working style (section 4)
-- Open PRs as drafts; mark ready only after `python3 regression/run.py check` passes; then push again only to fix CI.
+- Open PRs as drafts; mark ready only after `python3 regression/run.py check` passes (and a `/full-check` when
+  `full-check-due` says so); then push again only to fix CI.
 - Keep CLAUDE.md short; reference material in docs/claude/<topic>.md. Read summaries, not logs.
 - Overview-level updates. Fictional data only; secrets only through guided server scripts, never chat or the web app.

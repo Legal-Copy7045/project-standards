@@ -37,6 +37,10 @@ stages:                     # standard names: ci, unit, page, device, live, manu
     commands:
       - {key: crawl, run: "node regression/walkthrough.mjs"}   # writes out/walkthrough.json + walkthrough-checks.json
 
+# A release touching any of these (regexes over changed paths) needs a full check first (STANDARD.md 3.7):
+# security and money code, never layout, templates, CSS, docs or tests.
+material_paths: ['^src/auth', '^src/permissions', 'secret', '^src/payments/', '^src/ledger/', '^src/audit/', '^deploy/', '^infra/', '^Dockerfile$', '^\.github/workflows/']
+
 walkthrough:
   ui_paths: ['^web/', '^frontend/', '^templates/', '^static/']
 

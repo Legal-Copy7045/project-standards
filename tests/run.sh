@@ -28,6 +28,14 @@ grep -q "| full |" regression/RUNS.md
 echo x >> tests/test_a.py && g commit -qam c2
 python3 regression/run.py brief | grep -q "audit: delta"
 python3 regression/run.py summary | grep -q "Failing (1)"
+# full-check-due: no full check on record -> due; maintenance -> not due unless material paths or major
+printf "material_paths: ['^tests/']\n" >> regression/profile.yaml
+python3 regression/run.py full-check-due | grep -q "no full check on record"
+python3 regression/run.py full-check-due --maintenance | grep -q "touches material paths: tests/test_a.py"
+sed -i "s#^material_paths.*#material_paths: ['^src/']#" regression/profile.yaml
+! python3 regression/run.py full-check-due --maintenance >/dev/null
+python3 regression/run.py log --full-check >/dev/null && g add -A && g commit -qm logged
+! python3 regression/run.py full-check-due >/dev/null
 echo "kit ok"
 
 # template scripts
