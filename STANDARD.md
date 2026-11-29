@@ -93,8 +93,14 @@ The job itself is skipped for drafts, so a draft runs nothing.
   and weekly.
 - `.github/dependabot.yml` (template): **weekly on Sunday**, one **grouped** PR per ecosystem for minor and patch
   updates, each major update on its own PR; security updates arrive as soon as an advisory is published.
-  `dependabot-automerge.yml` merges the grouped PRs once `ci-result` passes; majors wait for the weekly maintenance
-  session (section 5). Dependency merges don't release by themselves: the weekly maintenance release does.
+  `dependabot-automerge.yml` runs after CI finishes and merges a grouped PR only when `ci-result` passed on that exact
+  commit (it checks this itself, so it is safe even before branch protection requires `ci-result`); majors wait for
+  the weekly maintenance session (section 5). Dependency merges don't release by themselves: the weekly maintenance
+  release does.
+- Lock files Dependabot can't regenerate faithfully (hash locks made by uv, or pip-compile with options such as
+  `--python-version` or overrides): leave that ecosystem out of Dependabot, record it under `exceptions:`, and give the
+  project's own relock command as `relock:` in `.github/standard.yaml`; the weekly maintenance session runs it, checks
+  that no package is dropped or downgraded, and opens the PR.
 - CodeQL: weekly and on demand only (reusable `codeql.yml`). Public repositories upload to the Security tab; private
   ones (no paid code scanning) list the findings in the step summary and keep the SARIF for 30 days. GitHub's CodeQL
   "default setup" is switched off (Settings -> Code security), since it would run on every push.
@@ -261,7 +267,8 @@ Every project keeps itself current every week, mostly without Claude:
    `maintenance/repos.yaml`): collects what merged, what is open and why, the weekly CI and CodeQL results,
    vulnerabilities and upstream versions (`.github/upstreams.yaml`: versions Dependabot can't track, such as ESPHome
    or Home Assistant pins, checked by `tools/upstreams.py`). It then:
-   - updates upstream pins (minor/patch) and judges major updates (merges when CI is green and the release notes break
+   - relocks projects whose lock files Dependabot can't regenerate (their `relock:` command), and updates upstream
+     pins (minor/patch), and judges major updates (merges when CI is green and the release notes break
      nothing this project uses; otherwise recommends);
    - cuts a **maintenance release** (PATCH bump, CHANGELOG `### Dependencies` / `### Security`) for every project whose
      `main` changed since its last release, so the updates actually reach devices, Home Assistant and the server;
