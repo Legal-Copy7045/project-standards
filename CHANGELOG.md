@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0] - 2026-11-29
+### Added
+- tools/apply-repo-settings.sh: the owner applies the GitHub settings to every repository in one run on their own
+  computer (`--dry-run`; `--denylist FILE` sets PRIVACY_DENYLIST from a local file via stdin): a "main" ruleset
+  (pull request, `ci-result` required, no force push or deletion, admins bypass; GitHub Actions bypass where a
+  workflow pushes to main), squash-only merging with auto-merge, `privacy`/`release-signing` environments limited to
+  main, CodeQL default setup off, read-only workflow token.
+- Every new session's first action is to prompt the owner to run `/adopt-standard`, saying whether the repository is
+  missing the standard, behind or current (owner defaults, STANDARD.md 4).
+### Changed
+- Weekly maintenance records go to project-standards through a PR (main requires `ci-result`), not a direct push.
+
 ## [1.4.0] - 2026-11-29
 ### Added
 - STANDARD.md 3.7: when a full check is required before a release: newest one over 7 days old, 5+ releases since,

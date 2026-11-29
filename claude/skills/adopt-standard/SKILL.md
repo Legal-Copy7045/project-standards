@@ -40,6 +40,9 @@ recorded under `exceptions:` in `.github/standard.yaml` with its reason.
 
 ## 3. After merge
 
+Add the repository to `REPOS` in `tools/apply-repo-settings.sh` of the standards repository (a small PR there) and
+ask the owner to run `bash apply-repo-settings.sh owner/<repo>` on their computer.
+
 Tell the owner what changed in one overview, any GitHub setting only they can change (branch protection: require
 `ci-result`; environments `privacy` and `release-signing` limited to main; CodeQL default setup off), and anything
 left as an exception.
