@@ -243,10 +243,28 @@ when no UI file changed since the newest WALKTHROUGHS.md row, unless asked to ru
 
 ---
 
+### 3.7 When a full check is required
+
+A full check (`/full-check`: the regression and the walkthrough together) runs before a release when any of these
+holds; `python3 regression/run.py full-check-due` says which:
+
+1. the newest full check in `RUNS.md` is more than **7 days** old;
+2. **5 or more releases** (patches included) have gone out since the last full check;
+3. the release touches a **material path**: the project's `material_paths` in `regression/profile.yaml` (sign-in and
+   permissions, secrets, payments and money, audit, deployment and server scripts, CI workflows), never layout,
+   templates, CSS, docs or tests;
+4. it is a **major** release (MAJOR goes up, e.g. 1.0.0).
+
+**Exemption:** a dependency-only maintenance release (section 5) is exempt from 1 and 2
+(`full-check-due --maintenance`); it still needs a full check when it touches a material path or is a major release.
+A project may set stricter rules (`beyond:`). Otherwise `/regression` and `/walkthrough` run when the owner asks or
+the project's own rules say so.
+
 ## 4. Working in a Claude session
 
 - Work on the session branch. Open the PR as a **draft** early (drafts run nothing, so pushes to a draft are free).
-  Before marking it ready: `python3 regression/run.py check` passes, `VERSION` and `CHANGELOG.md` are bumped.
+  Before marking it ready: `python3 regression/run.py check` passes, `VERSION` and `CHANGELOG.md` are bumped, and
+  if `python3 regression/run.py full-check-due` says so, a `/full-check` has run on this commit (section 3.7).
   After ready, push again only to fix CI. Merge your own PR when `ci-result` is green, unless the project says otherwise.
 - `CLAUDE.md` stays short (aim for under 8 KB): what the project is, how to run it, the rules that apply to every
   change. Reference material goes in `docs/claude/<topic>.md`, listed in CLAUDE.md with one line each, read when the

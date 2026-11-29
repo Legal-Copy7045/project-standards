@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0] - 2026-11-29
+### Added
+- STANDARD.md 3.7: when a full check is required before a release: newest one over 7 days old, 5+ releases since,
+  material paths touched (`material_paths` in profile.yaml), or a major release; dependency-only maintenance releases
+  are exempt from the first two. `run.py full-check-due [--maintenance]` (regression-kit 1.4.0) decides; section 4,
+  the owner defaults, adopt-standard and weekly-maintenance use it.
+
 ## [1.3.0] - 2026-11-29
 ### Security
 - dependabot-automerge.yml now runs after CI (`on: workflow_run` in the caller) and merges only when `ci-result`

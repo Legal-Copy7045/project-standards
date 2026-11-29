@@ -33,7 +33,10 @@ when `ci-result` is green). Commit as the owner's no-reply identity; follow each
    the notes breaks how this project uses it; otherwise leave it open with a one-line recommendation for the owner.
 3. **Maintenance release**: when `main` has commits since the latest tag (dependency or upstream updates), one PR:
    PATCH bump of `VERSION` (and every place in `.github/versions.yaml`) and a CHANGELOG section with
-   `### Dependencies` (and `### Security` for vulnerability fixes). Merging it releases (section 2.2). Skip it when the
+   `### Dependencies` (and `### Security` for vulnerability fixes). Merging it releases (section 2.2). Before
+   marking it ready run `python3 regression/run.py full-check-due --maintenance`: if it is due (material paths or a
+   major), run `/full-check` for that repository first, or, if that can't finish in this run, leave the PR open and
+   put it under "Needs you". Skip it when the
    repository already has an open release PR of its own.
 4. **A failing weekly run** caused by an update merged this week: revert that update in a PR (and say so). Other
    failures and CodeQL findings with a clear fix: fix them in a PR that joins the maintenance release (STANDARD.md
