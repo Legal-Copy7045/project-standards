@@ -263,7 +263,8 @@ the project's own rules say so.
 ## 4. Working in a Claude session
 
 - Every new session starts by prompting the owner to run `/adopt-standard`, saying whether the repository's
-  `.github/standard.yaml` is missing, behind the installed standard, or current.
+  `.github/standard.yaml` is missing, behind the installed standard, or current (scheduled and unattended sessions
+  don't wait: they put that line in their summary).
 - GitHub settings (the `main` ruleset requiring `ci-result`, squash-only merging with auto-merge, the `privacy` and
   signing environments limited to main, CodeQL default setup off, a read-only workflow token) are applied by the
   owner with `tools/apply-repo-settings.sh` on their own computer; Claude sessions have no admin rights. A new
