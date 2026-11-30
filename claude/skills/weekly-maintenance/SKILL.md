@@ -6,8 +6,9 @@ description: The weekly maintenance run across all the owner's projects - checks
 # /weekly-maintenance
 
 Standard: `~/.claude/standards/STANDARD.md` section 5. Repositories: `~/.claude/standards/maintenance/repos.yaml`.
-Keep it frugal: GitHub MCP list calls with small pages (`perPage` 10-30, `minimal_output` where offered), read job
-logs only for a failed job, never run a project's full test suite (CI already did).
+Keep it frugal: GitHub through `gh api` REST only (GraphQL and `gh pr`/`gh issue` are refused; page with
+`per_page=30&page=N`; check runs at `repos/{o}/{r}/commits/{sha}/check-runs`), read job logs only for a failed job,
+never run a project's full test suite (CI already did).
 
 ## 1. Gather, per repository (last 7 days)
 
@@ -23,9 +24,16 @@ Attach each with `add_repo` (`access: push`) and clone shallowly (depth 50). The
 
 ## 2. Act (these; anything uncertain goes in "needs the owner")
 
-Each change goes through a PR per the standard (draft, `regression/run.py check` where it runs quickly, ready, merge
+Each repository gets at most one maintenance PR a week, holding everything below. Each change goes through a PR per the standard (draft, `regression/run.py check` where it runs quickly, ready, merge
 when `ci-result` is green). Commit as the owner's no-reply identity; follow each repository's CLAUDE.md privacy rules.
 
+1. **Bring each repository to the current standard** (the only way standard changes reach projects; sessions are
+   not messaged about them): when `.github/standard.yaml` names an older `standard:` than
+   `~/.claude/standards/VERSION`, in that week's maintenance PR: copy `regression-kit/standard.py` over
+   `regression/standard.py` when the repository vendors it unchanged (not when `beyond:` lists its own tooling),
+   copy changed templates the repository uses unchanged, pin reusable workflows to the newest standards tag where
+   Dependabot hasn't yet, set `standard:` to the new version, and apply any rule the CHANGELOG marks **Projects
+   must**. Anything that needs judgement goes under "Needs you".
 1. **Relock** where `.github/standard.yaml` has `relock:` (Dependabot leaves that ecosystem alone): run it, check no
    package was dropped or downgraded, one PR per repository.
 1. **Upstream patch/minor updates** in `.github/upstreams.yaml` (and the pins they describe): one PR per repository.

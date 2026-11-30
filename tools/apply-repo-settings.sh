@@ -26,6 +26,8 @@ set -uo pipefail
 OWNER="Legal-Copy7045"
 REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
+DEPLOYS=(open-pitmaster)                           # also get a deploy environment limited to main (its secrets
+                                                   # are set by the owner with `gh secret set --env deploy`)
 DIRECT_PUSH=(open-pitmaster)                       # a workflow pushes to main (the nightly data build), with a
                                                    # deploy key the ruleset lets through (GitHub Actions itself
                                                    # can't bypass a ruleset); the script creates the key
@@ -105,6 +107,7 @@ for repo in "${targets[@]}"; do
       -F allow_auto_merge=true -F delete_branch_on_merge=true --silent
   step "environment 'privacy' limited to main" environment "$repo" privacy
   if in_list "$name" "${SIGNING[@]}"; then step "environment 'release-signing' limited to main" environment "$repo" release-signing; fi
+  if in_list "$name" "${DEPLOYS[@]}"; then step "environment 'deploy' limited to main" environment "$repo" deploy; fi
   if [ -n "$DENYLIST" ]; then
     step "secret PRIVACY_DENYLIST in 'privacy'" secret_set "$repo"
   fi

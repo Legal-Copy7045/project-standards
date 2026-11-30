@@ -12,6 +12,11 @@ report, a stricter privacy guard, signed and attested releases, finer change det
 long as it still does everything the baseline does and answers the same commands and files, so the global skills and
 the weekly maintenance work everywhere. Templates are starting points to adapt, not files to overwrite with.
 
+**How the standard changes.** Changes collect on the standards repository's `next` branch and are released once a
+month (one VERSION bump, one CHANGELOG section); a security fix is released at once. Projects receive every release
+through the Monday maintenance (section 5) and Dependabot's update of the reusable-workflow pins, never through
+messages to each project's session; a session hears directly only about a security fix that can't wait a week.
+
 A project records the standard version it follows in `.github/standard.yaml` (`standard: 1.1.0`): under `beyond:`
 what it does better than the baseline (kept on purpose), and under `exceptions:` anything it does differently or
 not at all, each with the reason. Nothing changes silently.
@@ -214,7 +219,7 @@ the claims to check), never with the running session's own conclusions. Findings
 
 | Run | Reviewers | Model |
 |---|---|---|
-| `/regression` | `bugs` (what changed + the risky paths), `claims` (security and privacy claims, `bandit`/`pip-audit` or equivalents), `exposure` (new code + build, deployment and workflow surface, as an outsider) | the session's model |
+| `/regression` | `bugs` (what changed + the risky paths; `sonnet`), `claims` (security and privacy claims, `bandit`/`pip-audit` or equivalents), `exposure` (new code + build, deployment and workflow surface, as an outsider) | `sonnet` for bugs; the session's model for the two security reviewers |
 | `/walkthrough` | `desktop`, `phone` (streamlining: duplicates, names, placement, dead ends, long flows, what must stay separate, proposed menus) | `sonnet` |
 | `/full-check` | all five at once | as above |
 
@@ -250,7 +255,7 @@ when no UI file changed since the newest WALKTHROUGHS.md row, unless asked to ru
 A full check (`/full-check`: the regression and the walkthrough together) runs before a release when any of these
 holds; `python3 regression/run.py full-check-due` says which:
 
-1. the newest full check in `RUNS.md` is more than **7 days** old;
+1. the newest full check in `RUNS.md` is more than **14 days** old (the owner reviews this period on 1 March 2027);
 2. **5 or more releases** (patches included) have gone out since the last full check;
 3. the release touches a **material path**: the project's `material_paths` in `regression/profile.yaml` (sign-in and
    permissions, secrets, payments and money, audit, deployment and server scripts, CI workflows), never layout,
