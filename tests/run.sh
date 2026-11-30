@@ -38,6 +38,13 @@ python3 regression/run.py log >/dev/null                      # a plain run firs
 python3 regression/run.py log --full-check >/dev/null && g add -A && g commit -qm logged
 grep -c "full check" regression/RUNS.md | grep -qx 1           # the full check replaced the plain row
 ! python3 regression/run.py full-check-due >/dev/null
+# fixes after a full check on the same VERSION (even in material paths) don't ask for another one
+sed -i "s#^material_paths.*#material_paths: ['^tests/']#" regression/profile.yaml
+echo "# fix" >> tests/test_a.py && g commit -qam fix
+! python3 regression/run.py full-check-due >/dev/null
+# a new VERSION with material changes since the full check does
+echo 1.1.0 > VERSION && echo "# more" >> tests/test_a.py && g commit -qam next
+python3 regression/run.py full-check-due --maintenance | grep -q "touches material paths"
 echo "kit ok"
 
 # template scripts
