@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.1] - 2026-11-30
+### Security
+- apply-repo-settings.sh switches on Dependabot alerts and security updates, secret scanning with push protection
+  and private vulnerability reporting, creates the `major-update` label, and reports any old-style branch protection
+  left on the default branch.
+
 ## [1.6.0] - 2026-11-30
 ### Changed
 - How the standard changes: changes collect on `next` and are released monthly (security fixes at once); projects

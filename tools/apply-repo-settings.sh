@@ -17,7 +17,8 @@
 # The private-terms file stays on your computer: one regular expression per line, read by `gh secret set`, never
 # printed. Running the script again is harmless (it updates what's there).
 #
-# Per repository: a "main" branch ruleset (pull request, `ci-result` must pass, no force pushes or deletion,
+# Per repository: Dependabot alerts and security updates, secret scanning with push protection, private
+# vulnerability reporting, the `major-update` label; a "main" branch ruleset (pull request, `ci-result` must pass, no force pushes or deletion,
 # repository admins may bypass), squash merging only, auto-merge on, branches deleted after merge, environments
 # `privacy` (and `release-signing` for the firmware repos) limited to main, CodeQL default setup off, workflow token
 # read-only by default.
@@ -83,6 +84,14 @@ deploy_key() {  # a write deploy key for the workflow that pushes to main; the p
     gh secret set NIGHTLY_DEPLOY_KEY --repo "$1" < "$d/key" >/dev/null
   local rc=$?; rm -rf "$d"; return $rc
 }
+label() {  # the label dependabot-automerge puts on major updates
+  gh api "repos/$1/labels/major-update" --silent 2>/dev/null && return 0
+  gh api -X POST "repos/$1/labels" -f name=major-update -f color=d93f0b \
+    -f description="A new major version: left for the weekly maintenance to judge" --silent
+}
+secret_scanning() {
+  gh api -X PATCH "repos/$1" --input - --silent <<<'{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}'
+}
 secret_set() {  # reads the file on stdin, so the terms never appear on a command line
   gh secret set PRIVACY_DENYLIST --env privacy --repo "$1" < "$DENYLIST" >/dev/null
 }
@@ -102,6 +111,11 @@ for repo in "${targets[@]}"; do
   if [ "$fails" != "$before" ]; then
     echo "  skip:  ruleset (without the deploy key the workflow that pushes to main would stop)"
   else step "ruleset 'main': PR, ci-result required, no force push/deletion, admins bypass$([ $bypass = 1 ] && echo ', deploy keys bypass')" ruleset "$repo" "$bypass"; fi
+  step "Dependabot alerts on" gh api -X PUT "repos/$repo/vulnerability-alerts" --silent
+  step "Dependabot security updates on" gh api -X PUT "repos/$repo/automated-security-fixes" --silent
+  step "secret scanning and push protection on" secret_scanning "$repo"
+  step "private vulnerability reporting on" gh api -X PUT "repos/$repo/private-vulnerability-reporting" --silent
+  step "label 'major-update'" label "$repo"
   step "squash merge only, auto-merge on, delete branches after merge" \
     gh api -X PATCH "repos/$repo" -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
       -F allow_auto_merge=true -F delete_branch_on_merge=true --silent
@@ -114,6 +128,11 @@ for repo in "${targets[@]}"; do
   step "CodeQL default setup off" gh api -X PATCH "repos/$repo/code-scanning/default-setup" -f state=not-configured --silent
   step "workflow token read-only by default" \
     gh api -X PUT "repos/$repo/actions/permissions/workflow" -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false --silent
+  # Old-style branch protection on the default branch would still require its own (old) checks: report it.
+  branch="$(gh api "repos/$repo" --jq .default_branch 2>/dev/null)"
+  if gh api "repos/$repo/branches/${branch:-main}/protection" --silent 2>/dev/null; then
+    echo "  note:  old-style branch protection is still on ${branch:-main}: delete it in Settings -> Branches (the ruleset replaces it)"
+  fi
 done
 echo
 if [ "$DRY" = 1 ]; then echo "Dry run: nothing changed. Run again without --dry-run to apply."
