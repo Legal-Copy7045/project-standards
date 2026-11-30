@@ -87,6 +87,8 @@ The job itself is skipped for drafts, so a draft runs nothing.
   `[allowlist]` table (exact values or narrow regexes); the pinned gitleaks 8.24 ignores `[[allowlists]]`, and the
   scan fails with an error if it finds one. Synthetic test values are
   allowed one by one in `.gitleaks.toml`, never by whole file.
+- GitHub's own protections are on in every repository: Dependabot alerts and security updates, secret scanning with
+  push protection, private vulnerability reporting (set by `tools/apply-repo-settings.sh`).
 - Visibility does not change this: a private repository runs the same checks, so it can be made public at any time.
 
 ### 1.5 Supply chain
