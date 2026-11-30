@@ -32,7 +32,8 @@ down): fix the environment and re-run that stage with `--stage`.
 
 ## 3. Three reviewers, in parallel, while the stages run
 
-Launch three fresh `general-purpose` agents (`run_in_background: true`), one per brief in `regression/out/briefs/`
+Launch three fresh `general-purpose` agents (`run_in_background: true`; `bugs` with `model: "sonnet"`, the two
+security reviewers `claims` and `exposure` on the session's model), one per brief in `regression/out/briefs/`
 (`bugs.md`, `claims.md`, `exposure.md`). The prompt is the brief file's content and nothing of your own conclusions.
 Each brief already says: read-only, no pushes, no hosts but 127.0.0.1, made-up names only, verify each finding,
 return only JSON per `regression/standard.py schema findings`. Save each answer to

@@ -12,7 +12,7 @@ security audit.
 1. **Suite up to date**: regression step 1; commit.
 2. **Everything at once** (background): `python3 regression/run.py --with-walkthrough` and
    `python3 regression/run.py brief --full`.
-3. **Reviewers**: launch `bugs`, `claims`, `exposure` straight away. When the walkthrough stage has finished (`run.py`
+3. **Reviewers**: launch `bugs` (`model: "sonnet"`), `claims`, `exposure` straight away. When the walkthrough stage has finished (`run.py`
    prints `walkthrough done`), run `python3 regression/run.py brief --walkthrough` and launch `desktop` and `phone`
    (`model: "sonnet"`). All five fresh, read-only, in the background, briefed only with their brief file.
 4. **Both reports**: `run.py report` and `run.py report --walkthrough`; publish both to their `published.yaml` URLs;

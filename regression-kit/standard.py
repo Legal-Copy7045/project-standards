@@ -676,14 +676,14 @@ def cmd_manual(args) -> None:
     print(f"{args.key}: {args.result} for {version()}")
 
 
-FULL_CHECK_MAX_DAYS = 7
+FULL_CHECK_MAX_DAYS = 14  # the owner reviews this on 1 March 2027
 FULL_CHECK_MAX_RELEASES = 5
 
 
 def full_check_due(maintenance: bool = False) -> list[str]:
     """Reasons a full check (regression + walkthrough) is required before this release (STANDARD.md 3.7); [] if none.
 
-    1. the newest full check is more than 7 days old; 2. 5 or more releases since it; 3. the release touches a
+    1. the newest full check is more than 14 days old; 2. 5 or more releases since it; 3. the release touches a
     material path (profile.yaml `material_paths`); 4. a major release. A dependency-only maintenance release
     (maintenance=True) is exempt from 1 and 2."""
     reasons = []

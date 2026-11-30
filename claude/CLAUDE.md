@@ -30,7 +30,7 @@ that already has a more advanced version of one keeps it (listed under `beyond:`
 - A run fixes no product code; every regression includes the security audit; fix every finding with a clear fix in the
   next release unasked; ask the owner only when a fix is uncertain, weakens security, changes a legal or governance
   rule, or merges or removes pages.
-- A full check runs before a release when `regression/run.py full-check-due` says so: newest one over 7 days old, 5+
+- A full check runs before a release when `regression/run.py full-check-due` says so: newest one over 14 days old, 5+
   releases since it, material paths touched, or a major release (dependency-only maintenance releases: only the last two).
 
 ## Weekly maintenance (section 5)

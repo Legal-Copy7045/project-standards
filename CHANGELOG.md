@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.6.0] - 2026-11-30
+### Changed
+- How the standard changes: changes collect on `next` and are released monthly (security fixes at once); projects
+  receive releases through the Monday maintenance and Dependabot's pin updates, not messages to every session.
+  weekly-maintenance now brings each repository to the current standard in its one weekly maintenance PR.
+- Full check (STANDARD.md 3.7): the age rule is 14 days (was 7); the owner reviews it on 1 March 2027.
+- The `bugs` reviewer runs on Sonnet; the two security reviewers stay on the session's model.
+- weekly-maintenance uses `gh api` REST (the built-in GitHub MCP tools are retired).
+### Added
+- apply-repo-settings.sh: a `deploy` environment limited to main for open-pitmaster (its Worker deploy).
+
 ## [1.5.5] - 2026-11-30
 ### Fixed
 - regression-kit standard.py 1.5.5: `full-check-due` counts material changes since the newest full check (or the last
