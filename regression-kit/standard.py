@@ -39,7 +39,7 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("PyYAML is needed: pip install pyyaml")
 
-KIT_VERSION = "1.5.4"
+KIT_VERSION = "1.5.5"
 HERE = Path(__file__).resolve().parent          # regression/
 ROOT = HERE.parent
 OUT = HERE / "out"
@@ -710,7 +710,16 @@ def full_check_due(maintenance: bool = False) -> list[str]:
             else:
                 reasons.append("the last full check's commit isn't in this clone (fetch more history to count releases)")
     tag = git("describe", "--tags", "--abbrev=0", "--match", "v*")
-    changed = git("diff", "--name-only", f"{tag}..HEAD").splitlines() if tag else git("ls-files").splitlines()
+    # Material changes not yet covered by a full check: since the newest full check when it is newer than the last
+    # release, else since the last release. A full check recorded for this very VERSION covers this release,
+    # including the fixes made after it on the same version.
+    covered = bool(last) and last[2] == version()
+    base = tag
+    if known and (not tag or subprocess.run(["git", "merge-base", "--is-ancestor", tag, sha], cwd=ROOT,
+                                            capture_output=True).returncode == 0):
+        base = sha
+    changed = [] if covered else (git("diff", "--name-only", f"{base}..HEAD").splitlines() if base
+                                  else git("ls-files").splitlines())
     pats = [re.compile(x) for x in profile().get("material_paths", []) or []]
     hit = sorted({f for f in changed for x in pats if x.search(f)})
     if hit:
