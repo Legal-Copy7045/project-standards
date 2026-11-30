@@ -34,7 +34,9 @@ python3 regression/run.py full-check-due | grep -q "no full check on record"
 python3 regression/run.py full-check-due --maintenance | grep -q "touches material paths: tests/test_a.py"
 sed -i "s#^material_paths.*#material_paths: ['^src/']#" regression/profile.yaml
 ! python3 regression/run.py full-check-due --maintenance >/dev/null
+python3 regression/run.py log >/dev/null                      # a plain run first, same commit and day
 python3 regression/run.py log --full-check >/dev/null && g add -A && g commit -qm logged
+grep -c "full check" regression/RUNS.md | grep -qx 1           # the full check replaced the plain row
 ! python3 regression/run.py full-check-due >/dev/null
 echo "kit ok"
 

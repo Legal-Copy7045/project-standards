@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.4] - 2026-11-30
+### Fixed
+- regression-kit standard.py 1.5.4: `log --full-check` replaces a plain row written for the same commit on the same
+  day instead of being dropped, so `full-check-due` sees the full check (reported by MMM-KiaAccess).
+
 ## [1.5.3] - 2026-11-29
 ### Fixed
 - gitleaks.yml: fails with a clear error when `.gitleaks.toml` uses `[[allowlists]]`, which the pinned gitleaks
