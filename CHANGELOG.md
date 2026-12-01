@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.2] - 2026-12-01
+### Added
+- tools/check-private-terms.sh: shows per private term how often it matches in every repository (numbers, folders,
+  counts; never the text), so an over-broad term can be made exact. STANDARD.md 1.4: private terms are exact real
+  values, never a whole format (a format also matches made-up test data).
+
 ## [1.6.1] - 2026-11-30
 ### Security
 - apply-repo-settings.sh switches on Dependabot alerts and security updates, secret scanning with push protection
