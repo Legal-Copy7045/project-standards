@@ -87,6 +87,10 @@ The job itself is skipped for drafts, so a draft runs nothing.
   `[allowlist]` table (exact values or narrow regexes); the pinned gitleaks 8.24 ignores `[[allowlists]]`, and the
   scan fails with an error if it finds one. Synthetic test values are
   allowed one by one in `.gitleaks.toml`, never by whole file.
+- Private terms are the owner's **exact real values** (a name, an address, the real device ID or MAC address,
+  coordinates to the precision that identifies the home), never a whole format: a format also matches made-up test
+  data. `tools/check-private-terms.sh <file>` shows, on the owner's computer, how often each term matches in every
+  repository (term numbers, folders and counts only) before the list is uploaded with `apply-repo-settings.sh`.
 - GitHub's own protections are on in every repository: Dependabot alerts and security updates, secret scanning with
   push protection, private vulnerability reporting (set by `tools/apply-repo-settings.sh`).
 - Visibility does not change this: a private repository runs the same checks, so it can be made public at any time.

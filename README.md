@@ -14,6 +14,7 @@ up to date every week, and how Claude Code sessions work in them. Read **[STANDA
 | `install.sh` | Installs `claude/` and a copy of this repository into `~/.claude` (the cloud environment's setup script runs it for every new session). |
 | `maintenance/` | The repositories the weekly maintenance covers, its log and its report link. |
 | `tools/upstreams.py` | Newer releases of versions Dependabot doesn't track. |
+| `tools/check-private-terms.sh` | The owner runs it on their computer: how often each private term matches in every repository, to make an over-broad term exact. |
 | `tools/apply-repo-settings.sh` | The owner runs it on their computer: applies the standard's GitHub settings (ruleset requiring `ci-result`, merging, environments, CodeQL, workflow token) to every repository. |
 
 New project: open a Claude session in it and run `/adopt-standard`.
