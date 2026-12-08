@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.4] - 2026-12-08
+### Fixed
+- `privacy.yml`: the adoption pull request of a new repository failed the privacy guard, because its default branch
+  has no `.github/scripts/privacy_guard.py` yet. The workflow now runs the standard's own guard at the version the
+  caller pinned (`job.workflow_repository` at `job.workflow_sha`) in that case, never the pull request's copy.
+
 ## [1.6.3] - 2026-12-08
 ### Added
 - "Apply repository settings" workflow (`.github/workflows/apply-repo-settings.yml`): the owner applies the standard's
