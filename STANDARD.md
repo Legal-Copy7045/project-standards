@@ -78,7 +78,8 @@ The job itself is skipped for drafts, so a draft runs nothing.
 
 - `privacy_guard.py` (each repository keeps its own copy in `.github/scripts/`, with its own extra checks) runs in
   `quick`, always loaded from the default branch (`git show origin/main:...`) so a PR cannot weaken it: no-reply commit
-  addresses, no credentials, nothing personal.
+  addresses, no credentials, nothing personal. On the adoption PR, when the default branch has no guard yet,
+  `privacy.yml` runs the standard's own copy at the pinned version instead (never the PR's).
 - The private-terms list (`PRIVACY_DENYLIST`) lives in an Actions environment named `privacy` (deployment branches:
   `main` only) and is checked on push to `main` only, so PR code never sees it. Reusable job:
   `privacy.yml` (`denylist: true`).
