@@ -21,3 +21,6 @@
 - repo: Legal-Copy7045/open-pitmaster
   type: [worker]
   deploy: "The Worker is deployed from the release tag with wrangler deploy (by hand)."
+- repo: Legal-Copy7045/radon-mitigation
+  type: [firmware]
+  deploy: "Home Assistant's ESPHome Device Builder offers the new firmware for the radon fan monitor."
