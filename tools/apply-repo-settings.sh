@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Applies the standard's GitHub settings to every repository (STANDARD.md 1.3, 1.4, 1.5). Run it on your own
-# computer, signed in to GitHub as the owner; Claude sessions have no admin rights, so they can't do this.
+# Applies the standard's GitHub settings to every repository (STANDARD.md 1.3, 1.4, 1.5). Cloud Claude sessions
+# can't change repository settings. Two ways to run it:
+#   - from a phone or any browser: Actions -> "Apply repository settings" -> Run workflow
+#     (.github/workflows/apply-repo-settings.yml; its top says how to set it up once);
+#   - on your own computer, signed in to GitHub as the owner, as below.
 #
 # One-time set-up:
 #   1. Install the GitHub CLI: macOS `brew install gh`; Linux: https://cli.github.com; Windows (PowerShell):
@@ -25,7 +28,7 @@
 set -uo pipefail
 
 OWNER="Legal-Copy7045"
-REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher project-standards)
+REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
 DEPLOYS=(open-pitmaster)                           # also get a deploy environment limited to main (its secrets
                                                    # are set by the owner with `gh secret set --env deploy`)
