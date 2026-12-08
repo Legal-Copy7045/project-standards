@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.6.3] - 2026-12-08
 ### Added
 - "Apply repository settings" workflow (`.github/workflows/apply-repo-settings.yml`): the owner applies the standard's
   GitHub settings from a phone or any browser (Actions -> Run workflow), with a fine-grained token kept in a
