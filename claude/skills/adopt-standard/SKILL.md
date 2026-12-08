@@ -41,7 +41,9 @@ recorded under `exceptions:` in `.github/standard.yaml` with its reason.
 ## 3. After merge
 
 Add the repository to `REPOS` in `tools/apply-repo-settings.sh` of the standards repository (a small PR there) and
-ask the owner to run `bash apply-repo-settings.sh owner/<repo>` on their computer.
+ask the owner to apply the settings once that PR is merged: from a phone or any browser, the standards repository's
+Actions -> "Apply repository settings" -> Run workflow with the repository's name (untick "Dry run"), or
+`bash apply-repo-settings.sh owner/<repo>` on their computer. Cloud sessions can't change repository settings.
 
 Tell the owner what changed in one overview, any GitHub setting only they can change (branch protection: require
 `ci-result`; environments `privacy` and `release-signing` limited to main; CodeQL default setup off), and anything

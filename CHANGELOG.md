@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- "Apply repository settings" workflow (`.github/workflows/apply-repo-settings.yml`): the owner applies the standard's
+  GitHub settings from a phone or any browser (Actions -> Run workflow), with a fine-grained token kept in a
+  `repo-admin` environment limited to main; dry run by default; optionally sets the private terms.
+- radon-mitigation (ESPHome firmware) in apply-repo-settings.sh and the weekly maintenance list.
+
 ## [1.6.2] - 2026-12-01
 ### Added
 - tools/check-private-terms.sh: shows per private term how often it matches in every repository (numbers, folders,
