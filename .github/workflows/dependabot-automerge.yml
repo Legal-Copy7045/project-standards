@@ -4,6 +4,17 @@
 # before branch protection requires ci-result, runs in the default branch's context and never checks out PR code.
 # Reads the update types from Dependabot's own commit message (no third-party action). Caller grants
 # contents: write, pull-requests: write, checks: read.
+#
+# Why every condition below (Aikido scan, "Dependabot confusion"): these repositories are public, and
+# `workflow_run.actor` alone can be spoofed: a fork can get Dependabot to start a run, so the actor reads
+# `dependabot[bot]` on a run of someone else's code. A run is trusted only when ALL of these hold (no `||`):
+#   - the actor is dependabot[bot];
+#   - the run was for a pull request (not a push or a manual run);
+#   - its head repository is this repository (a fork's run has a different one);
+#   - its head branch is one of Dependabot's own (`dependabot/...`);
+#   - CI succeeded.
+# Before merging, the step then asks the API itself: the open PR at that exact commit must be authored by
+# dependabot[bot] and come from this repository. Only then is ci-result checked and the PR merged.
 name: Dependabot auto-merge
 on:
   workflow_call:
@@ -14,28 +25,36 @@ permissions:
 jobs:
   automerge:
     if: >-
-      github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.actor.login == 'dependabot[bot]' &&
-      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
-          pr="$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number,headRefOid,author \
-                --jq ".[] | select(.headRefOid == \"$SHA\" and (.author.login == \"app/dependabot\" or .author.login == \"dependabot[bot]\")) | .number" | head -1)"
-          [ -n "$pr" ] || { echo "No open Dependabot PR at $SHA (pushed again or closed): nothing to merge."; exit 0; }
+          # The PR, from the API (REST): open, at exactly the commit CI tested, from this repository's own branch,
+          # and authored by dependabot[bot]. Anything else is left alone.
+          pr="$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$BRANCH&per_page=10" \
+                --jq "[.[] | select(.head.sha == \"$SHA\") | select(.head.repo.full_name == \"$REPO\") | select(.user.login == \"dependabot[bot]\") | .number] | first // empty")"
+          [ -n "$pr" ] || { echo "No open Dependabot PR from this repository at $SHA: nothing to merge."; exit 0; }
+          author="$(gh api "repos/$REPO/pulls/$pr" --jq .user.login)"
+          [ "$author" = "dependabot[bot]" ] || { echo "PR #$pr is authored by $author, not dependabot[bot]: not merging."; exit 0; }
           result="$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=ci-result" --jq '[.check_runs[].conclusion] | if length == 0 then "missing" elif all(. == "success") then "success" else "failure" end')"
           [ "$result" = success ] || { echo "ci-result is $result at $SHA: not merging."; exit 0; }
           msg="$(gh api "repos/$REPO/commits/$SHA" --jq .commit.message)"
           if grep -q 'update-type: version-update:semver-major' <<< "$msg"; then
-            gh pr edit "$pr" -R "$REPO" --add-label "major-update" || true
+            gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=major-update" --silent || true
             echo "PR #$pr is a major update: left for the weekly maintenance session."; exit 0
           fi
-          gh pr merge "$pr" -R "$REPO" --squash --match-head-commit "$SHA"
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA" --silent
           echo "Merged PR #$pr ($SHA) after ci-result passed."

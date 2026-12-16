@@ -61,4 +61,5 @@ python3 .github/scripts/release_notes.py 1.0.0 | grep -q "### Added"
 echo '{"version":"0.9.0"}' > package.json && ! python3 .github/scripts/check_versions.py >/dev/null
 echo "templates ok"
 python3 -m py_compile "$root"/tools/*.py "$root"/regression-kit/*.py "$root"/templates/.github/scripts/*.py
+python3 "$root/tests/check_automerge.py"
 echo "all ok"
