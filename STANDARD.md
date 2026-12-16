@@ -108,7 +108,9 @@ The job itself is skipped for drafts, so a draft runs nothing.
 - `.github/dependabot.yml` (template): **weekly on Sunday**, one **grouped** PR per ecosystem for minor and patch
   updates, each major update on its own PR; security updates arrive as soon as an advisory is published.
   `dependabot-automerge.yml` runs after CI finishes and merges a grouped PR only when `ci-result` passed on that exact
-  commit (it checks this itself, so it is safe even before branch protection requires `ci-result`); majors wait for
+  commit, and only for a run whose actor is dependabot[bot], whose event is a pull request, whose head repository is
+  this repository and whose branch is `dependabot/...` (all required, no `||`), after confirming through the API
+  that the PR's author is dependabot[bot]; the actor alone can be spoofed in a public repository (it checks this itself, so it is safe even before branch protection requires `ci-result`); majors wait for
   the weekly maintenance session (section 5). Dependency merges don't release by themselves: the weekly maintenance
   release does.
 - Lock files Dependabot can't regenerate faithfully (hash locks made by uv, or pip-compile with options such as
