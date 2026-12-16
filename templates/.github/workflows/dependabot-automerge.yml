@@ -10,9 +10,16 @@ permissions:
   contents: read
 jobs:
   automerge:
-    if: github.event.workflow_run.actor.login == 'dependabot[bot]'
+    # All four, no `||` (Aikido, "Dependabot confusion"): the actor alone can be spoofed in a public repository,
+    # because a fork can get Dependabot to start a run. The reusable workflow checks these again and asks the API
+    # for the PR's author before merging.
+    if: >-
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     permissions:
       contents: write
       pull-requests: write
       checks: read
-    uses: Legal-Copy7045/project-standards/.github/workflows/dependabot-automerge.yml@STANDARDS_SHA # v1.3.0
+    uses: Legal-Copy7045/project-standards/.github/workflows/dependabot-automerge.yml@STANDARDS_SHA # v1.6.5

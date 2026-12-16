@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.6.5] - 2026-12-16
+### Security
+- dependabot-automerge.yml (reusable and template caller): a run is trusted only when ALL of these hold, with no `||`:
+  actor dependabot[bot], event pull_request, head repository is this repository, head branch `dependabot/...` (and,
+  in the reusable workflow, CI succeeded). Before merging, the reusable workflow looks the PR up through the REST API
+  and requires its author to be dependabot[bot], its head repository this one and its head the commit CI tested.
+  Before, a run was trusted on `workflow_run.actor` alone, which can be spoofed in a public repository ("Dependabot
+  confusion", Aikido scan; HOA-Portal 0.117). The step now uses `gh api` (REST) only.
+### Added
+- tests/check_automerge.py: checks each condition is present, that no `||` is used, that a genuine Dependabot run is
+  accepted and each spoof (fork run, push or manual run, other branch, other or look-alike actor) is refused, and
+  that the step confirms the author through the API. **Projects must** update their pin and caller condition.
+
+## [1.6.4] - 2026-12-08
+### Fixed
+- `privacy.yml`: the adoption pull request of a new repository failed the privacy guard, because its default branch
+  has no `.github/scripts/privacy_guard.py` yet. The workflow now runs the standard's own guard at the version the
+  caller pinned (`job.workflow_repository` at `job.workflow_sha`) in that case, never the pull request's copy.
+
 ## [1.6.3] - 2026-12-08
 ### Added
 - "Apply repository settings" workflow (`.github/workflows/apply-repo-settings.yml`): the owner applies the standard's
