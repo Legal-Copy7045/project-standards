@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- E-reader (the e-paper Home Assistant dashboard firmware) in apply-repo-settings.sh and the weekly maintenance list.
+
 ## [1.6.5] - 2026-12-16
 ### Security
 - dependabot-automerge.yml (reusable and template caller): a run is trusted only when ALL of these hold, with no `||`:

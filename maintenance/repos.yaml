@@ -24,3 +24,6 @@
 - repo: Legal-Copy7045/radon-mitigation
   type: [firmware]
   deploy: "Home Assistant's ESPHome Device Builder offers the new firmware for the radon fan monitor."
+- repo: Legal-Copy7045/E-reader
+  type: [firmware]
+  deploy: "The e-paper dashboard installs the new firmware itself at its update hour; the installer page offers it."
