@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0] - 2026-12-18
+### Added
+- E-reader (the e-paper Home Assistant dashboard firmware) in apply-repo-settings.sh and the weekly maintenance list.
+- apply-repo-settings.sh sets `main` as the default branch (when the repository has a `main` branch) and turns on
+  GitHub Pages built by GitHub Actions for the repositories in its new `PAGES` list (watchgrapher, E-reader). The
+  owner adds **Pages: Read and write** to the REPO_ADMIN_TOKEN's permissions.
+
 ## [1.6.5] - 2026-12-16
 ### Security
 - dependabot-automerge.yml (reusable and template caller): a run is trusted only when ALL of these hold, with no `||`:

@@ -20,16 +20,18 @@
 # The private-terms file stays on your computer: one regular expression per line, read by `gh secret set`, never
 # printed. Running the script again is harmless (it updates what's there).
 #
-# Per repository: Dependabot alerts and security updates, secret scanning with push protection, private
+# Per repository: the default branch set to `main` (when the repository has one), Dependabot alerts and security updates, secret scanning with push protection, private
 # vulnerability reporting, the `major-update` label; a "main" branch ruleset (pull request, `ci-result` must pass, no force pushes or deletion,
 # repository admins may bypass), squash merging only, auto-merge on, branches deleted after merge, environments
 # `privacy` (and `release-signing` for the firmware repos) limited to main, CodeQL default setup off, workflow token
-# read-only by default.
+# read-only by default; GitHub Pages published from GitHub Actions for the repositories in PAGES.
 set -uo pipefail
 
 OWNER="Legal-Copy7045"
-REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation project-standards)
+REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation E-reader project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
+PAGES=(watchgrapher E-reader)                      # also get GitHub Pages built by GitHub Actions (their installer
+                                                   # site); the token needs the Pages permission for these
 DEPLOYS=(open-pitmaster)                           # also get a deploy environment limited to main (its secrets
                                                    # are set by the owner with `gh secret set --env deploy`)
 DIRECT_PUSH=(open-pitmaster)                       # a workflow pushes to main (the nightly data build), with a
@@ -98,6 +100,15 @@ secret_scanning() {
 secret_set() {  # reads the file on stdin, so the terms never appear on a command line
   gh secret set PRIVACY_DENYLIST --env privacy --repo "$1" < "$DENYLIST" >/dev/null
 }
+default_branch() {  # main becomes the default branch, so the ruleset (~DEFAULT_BRANCH) and releases follow it
+  [ "$(gh api "repos/$1" --jq .default_branch)" = main ] && return 0
+  gh api "repos/$1/branches/main" --silent 2>/dev/null || { echo "no main branch yet"; return 1; }
+  gh api -X PATCH "repos/$1" -f default_branch=main --silent
+}
+pages() {  # GitHub Pages deployed by a workflow (actions/deploy-pages), not from a branch
+  if gh api "repos/$1/pages" --silent 2>/dev/null; then gh api -X PUT "repos/$1/pages" -f build_type=workflow --silent
+  else gh api -X POST "repos/$1/pages" -f build_type=workflow --silent; fi
+}
 ruleset() {  # ruleset repo bypass
   local id; id="$(gh api "repos/$1/rulesets" --jq '.[] | select(.name == "main") | .id' 2>/dev/null | head -1)"
   if [ -n "$id" ]; then ruleset_json "$2" | gh api -X PUT "repos/$1/rulesets/$id" --input - >/dev/null
@@ -109,6 +120,7 @@ for repo in "${targets[@]}"; do
   echo "== $repo"
   gh api "repos/$repo" --jq .full_name >/dev/null 2>&1 || { echo "  skip:  not found or no access"; continue; }
   bypass=0; in_list "$name" "${DIRECT_PUSH[@]}" && bypass=1
+  step "default branch 'main'" default_branch "$repo"
   before=$fails
   if [ "$bypass" = 1 ]; then step "deploy key NIGHTLY_DEPLOY_KEY for the workflow that pushes to main" deploy_key "$repo"; fi
   if [ "$fails" != "$before" ]; then
@@ -125,6 +137,7 @@ for repo in "${targets[@]}"; do
   step "environment 'privacy' limited to main" environment "$repo" privacy
   if in_list "$name" "${SIGNING[@]}"; then step "environment 'release-signing' limited to main" environment "$repo" release-signing; fi
   if in_list "$name" "${DEPLOYS[@]}"; then step "environment 'deploy' limited to main" environment "$repo" deploy; fi
+  if in_list "$name" "${PAGES[@]}"; then step "GitHub Pages built by GitHub Actions" pages "$repo"; fi
   if [ -n "$DENYLIST" ]; then
     step "secret PRIVACY_DENYLIST in 'privacy'" secret_set "$repo"
   fi
