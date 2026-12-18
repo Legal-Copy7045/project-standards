@@ -28,7 +28,7 @@
 set -uo pipefail
 
 OWNER="Legal-Copy7045"
-REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation project-standards)
+REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation E-reader project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
 DEPLOYS=(open-pitmaster)                           # also get a deploy environment limited to main (its secrets
                                                    # are set by the owner with `gh secret set --env deploy`)
