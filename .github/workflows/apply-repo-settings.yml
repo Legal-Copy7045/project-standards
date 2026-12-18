@@ -6,7 +6,8 @@
 #   1. New environment `repo-admin`; Deployment branches: Selected branches -> `main`.
 #   2. Environment secret REPO_ADMIN_TOKEN: a fine-grained personal access token (github.com -> Settings ->
 #      Developer settings -> Fine-grained tokens), resource owner Legal-Copy7045, All repositories, expiry 1 year,
-#      repository permissions: Administration, Environments, Secrets, Issues, Code scanning alerts: Read and write;
+#      repository permissions: Administration, Environments, Secrets, Issues, Code scanning alerts, Pages: Read and
+#      write;
 #      Contents, Metadata: Read.
 #   3. Optional environment secret PRIVACY_DENYLIST: the private terms (one regex per line), copied into each
 #      repository's `privacy` environment when the run has "Also set the private terms" ticked.
