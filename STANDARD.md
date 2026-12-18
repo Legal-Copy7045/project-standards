@@ -82,7 +82,8 @@ The job itself is skipped for drafts, so a draft runs nothing.
   `privacy.yml` runs the standard's own copy at the pinned version instead (never the PR's).
 - The private-terms list (`PRIVACY_DENYLIST`) lives in an Actions environment named `privacy` (deployment branches:
   `main` only) and is checked on push to `main` only, so PR code never sees it. Reusable job:
-  `privacy.yml` (`denylist: true`).
+  `privacy.yml` (`denylist: true`). A missing list fails that job; a project may pass `denylist_optional: true` so it
+  passes with a warning until the list is added, recorded under `exceptions:` in `.github/standard.yaml`.
 - gitleaks: the PR's commits in `quick`; the whole history weekly. Reusable: `gitleaks.yml` (image pinned by digest;
   `.gitleaks.toml` always read from the default branch, so a PR cannot allowlist its own leak). Allowances go in one
   `[allowlist]` table (exact values or narrow regexes); the pinned gitleaks 8.24 ignores `[[allowlists]]`, and the

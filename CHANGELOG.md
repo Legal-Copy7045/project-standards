@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.1] - 2026-12-18
+### Added
+- privacy.yml: `denylist_optional: true` lets the private-terms job pass with a warning while a repository's
+  `PRIVACY_DENYLIST` secret hasn't been added (the other privacy checks still run). Off by default: a missing list
+  still fails. A project that uses it records it under `exceptions:` (first: E-reader, at the owner's request).
+
 ## [1.7.0] - 2026-12-18
 ### Added
 - E-reader (the e-paper Home Assistant dashboard firmware) in apply-repo-settings.sh and the weekly maintenance list.
