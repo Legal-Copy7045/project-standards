@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.7.0] - 2026-12-18
 ### Added
 - E-reader (the e-paper Home Assistant dashboard firmware) in apply-repo-settings.sh and the weekly maintenance list.
 - apply-repo-settings.sh sets `main` as the default branch (when the repository has a `main` branch) and turns on
