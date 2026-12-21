@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 ### Added
+- Reusable codeql.yml: optional `config-file` input (a CodeQL config in the calling repository, e.g. `paths-ignore`
+  for tests and tooling). Empty by default, so callers that don't set it are unchanged.
 - E-reader (the e-paper Home Assistant dashboard firmware) in apply-repo-settings.sh and the weekly maintenance list.
 - apply-repo-settings.sh sets `main` as the default branch (when the repository has a `main` branch) and turns on
   GitHub Pages built by GitHub Actions for the repositories in its new `PAGES` list (watchgrapher, E-reader). The
