@@ -119,7 +119,9 @@ The job itself is skipped for drafts, so a draft runs nothing.
   that no package is dropped or downgraded, and opens the PR.
 - CodeQL: weekly and on demand only (reusable `codeql.yml`). Public repositories upload to the Security tab; private
   ones (no paid code scanning) list the findings in the step summary and keep the SARIF for 30 days. GitHub's CodeQL
-  "default setup" is switched off (Settings -> Code security), since it would run on every push.
+  "default setup" is switched off (Settings -> Code security), since it would run on every push. A project may pass
+  `config-file` (e.g. `.github/codeql/codeql-config.yml` with `paths-ignore` for tests and tooling) to keep test-only
+  alerts off the Security tab.
 
 ### 1.6 Weekly schedule (all on Sunday, staggered, before Monday's report)
 

@@ -5,6 +5,11 @@ on:
   workflow_call:
     inputs:
       languages: {type: string, required: true, description: 'JSON list, e.g. ["python", "javascript-typescript", "actions"]'}
+      config-file:
+        type: string
+        required: false
+        default: ""
+        description: 'Optional CodeQL config in the calling repository, e.g. ".github/codeql/codeql-config.yml" (paths-ignore for tests and tooling). Empty: none.'
 permissions:
   contents: read
 jobs:
@@ -24,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        with: {languages: "${{ matrix.language }}", build-mode: none}
+        with: {languages: "${{ matrix.language }}", build-mode: none, config-file: "${{ inputs.config-file }}"}
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
