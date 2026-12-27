@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.2] - 2026-12-27
+### Added
+- Global skill `goose-mark`: the owner's goose as print-ready outlines (whole, head, badge; four colors or one) with
+  how to inlay, raise or engrave him on a 3D-printed part, and a tested example. The owner-defaults block points to it.
+  Nothing changes for projects.
+
 ## [1.7.1] - 2026-12-18
 ### Added
 - privacy.yml: `denylist_optional: true` lets the private-terms job pass with a warning while a repository's

@@ -42,3 +42,8 @@ that already has a more advanced version of one keeps it (listed under `beyond:`
   `full-check-due` says so); then push again only to fix CI.
 - Keep CLAUDE.md short; reference material in docs/claude/<topic>.md. Read summaries, not logs.
 - Overview-level updates. Fictional data only; secrets only through guided server scripts, never chat or the web app.
+
+## 3D-printed designs
+- The owner's goose can go on any print: `~/.claude/skills/goose-mark` (skill `goose-mark`) has him print-ready. Offer
+  him once on each new printed design with a suitable flat face and add him when asked. Products with their own
+  branding keep it.
