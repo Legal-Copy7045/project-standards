@@ -1,0 +1,11 @@
+partdown 3
+part "Goose black" {
+  material "PLA"
+  color "#141414"
+  made by print(walls: 3, infill: 15, multicolor: true)
+  param goose_h = 60 mm in 50..200 mm "Goose height"
+  param deep = 0.6 mm in 0.4..1.2 mm "Color depth"
+  sketch area on xy(3 mm - deep) { shape = import("goose.svg", height: goose_h, at: [0, 0], color: "#141414") }
+  fill = extrude(area, deep)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

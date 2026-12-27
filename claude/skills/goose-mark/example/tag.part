@@ -1,0 +1,14 @@
+partdown 3
+part "Goose tag" {
+  material "PLA"
+  color "#ff8500"
+  made by print(walls: 3, infill: 15, multicolor: true)
+  param goose_h = 60 mm in 50..200 mm "Goose height"
+  param deep = 0.6 mm in 0.4..1.2 mm "Color depth"
+  sketch outline_plan on xy { outline = rect(goose_h * 0.75, goose_h * 1.27, center: [0, 3 mm], corner: 6 mm) - circle(d: 5 mm, center: [-15 mm, 33 mm]) }
+  tag = extrude(outline_plan, 3 mm)
+  // The pocket his four colors fill, flush with the face
+  sketch pocket_plan on tag.top { shape = import("goose.svg", height: goose_h, at: [0, 0], color: "#141414") + import("goose.svg", height: goose_h, at: [0, 0], color: "#fffdf5") + import("goose.svg", height: goose_h, at: [0, 0], color: "#ff8500") + import("goose.svg", height: goose_h, at: [0, 0], color: "#9a9a9a") }
+  pocket = cut(pocket_plan, deep)
+  frame print_bed = place(tag.top, at: [0, 0])
+}
