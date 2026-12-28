@@ -1,4 +1,4 @@
-# CI per the project standard (github.com/Legal-Copy7045/project-standards, STANDARD.md section 1).
+# CI per the project standard (github.com/suspicious-goose/project-standards, STANDARD.md section 1).
 #  - pull request: nothing while a draft; then the quick checks, and each slow group only when its files changed;
 #  - push to main: the private-terms check, and the release path when VERSION has no tag yet (nothing is re-tested);
 #  - weekly and by hand: everything, full matrix, full-history secret scan, audits; publishes nothing
@@ -64,19 +64,19 @@ jobs:
   privacy:
     needs: changes
     if: github.event_name != 'push'
-    uses: Legal-Copy7045/project-standards/.github/workflows/privacy.yml@STANDARDS_SHA # v1.0.0
+    uses: suspicious-goose/project-standards/.github/workflows/privacy.yml@STANDARDS_SHA # v1.0.0
 
   privacy-denylist:
     needs: changes
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'main')
-    uses: Legal-Copy7045/project-standards/.github/workflows/privacy.yml@STANDARDS_SHA # v1.0.0
+    uses: suspicious-goose/project-standards/.github/workflows/privacy.yml@STANDARDS_SHA # v1.0.0
     with: {denylist: true}
     secrets: inherit
 
   secrets:
     needs: changes
     if: github.event_name != 'push'
-    uses: Legal-Copy7045/project-standards/.github/workflows/gitleaks.yml@STANDARDS_SHA # v1.0.0
+    uses: suspicious-goose/project-standards/.github/workflows/gitleaks.yml@STANDARDS_SHA # v1.0.0
     with: {full-history: "${{ needs.changes.outputs.full == 'true' }}"}
 
   # Slow groups: one job per group, started only when the group's files changed (or weekly).
@@ -96,7 +96,7 @@ jobs:
     if: needs.changes.outputs.release == 'true'
     permissions:
       contents: write
-    uses: Legal-Copy7045/project-standards/.github/workflows/release.yml@STANDARDS_SHA # v1.0.0
+    uses: suspicious-goose/project-standards/.github/workflows/release.yml@STANDARDS_SHA # v1.0.0
     with:
       title: "Project name"
       assets: ""

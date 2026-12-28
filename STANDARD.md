@@ -100,7 +100,7 @@ The job itself is skipped for drafts, so a draft runs nothing.
 ### 1.5 Supply chain
 
 - Actions pinned to a full commit SHA with a `# vX.Y.Z` comment (Dependabot keeps them current). Reusable workflows from
-  this repository likewise: `uses: Legal-Copy7045/project-standards/.github/workflows/<name>.yml@<sha> # v1.0.0`.
+  this repository likewise: `uses: suspicious-goose/project-standards/.github/workflows/<name>.yml@<sha> # v1.0.0`.
 - Container images run from workflow steps (Trivy, gitleaks, ...) pinned as `tag@sha256:<digest>` and listed in
   `.github/upstreams.yaml` so the weekly maintenance updates them.
 - Python requirements pinned (hashes where the project already uses them); `npm ci` with a lockfile where one exists.

@@ -12,6 +12,6 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: Legal-Copy7045/project-standards/.github/workflows/codeql.yml@STANDARDS_SHA # v1.0.0
+    uses: suspicious-goose/project-standards/.github/workflows/codeql.yml@STANDARDS_SHA # v1.0.0
     with:
       languages: '["actions", "python", "javascript-typescript"]'

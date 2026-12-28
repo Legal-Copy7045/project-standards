@@ -5,7 +5,7 @@
 # One-time set-up (any browser, phone included), in THIS repository's Settings -> Environments:
 #   1. New environment `repo-admin`; Deployment branches: Selected branches -> `main`.
 #   2. Environment secret REPO_ADMIN_TOKEN: a fine-grained personal access token (github.com -> Settings ->
-#      Developer settings -> Fine-grained tokens), resource owner Legal-Copy7045, All repositories, expiry 1 year,
+#      Developer settings -> Fine-grained tokens), resource owner suspicious-goose, All repositories, expiry 1 year,
 #      repository permissions: Administration, Environments, Secrets, Issues, Code scanning alerts, Pages: Read and
 #      write;
 #      Contents, Metadata: Read.

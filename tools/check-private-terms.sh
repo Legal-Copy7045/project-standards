@@ -10,7 +10,7 @@
 # don't count), matched case-insensitively as Perl-style regular expressions. Only each repository's current files are
 # searched (not its history). Windows: run it with "C:\Program Files\Git\bin\bash.exe".
 set -uo pipefail
-OWNER="Legal-Copy7045"
+OWNER="suspicious-goose"
 REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher project-standards)
 TERMS="${1:?usage: check-private-terms.sh <terms file> [repo ...]}"; shift
 [ -s "$TERMS" ] || { echo "$TERMS is missing or empty."; exit 1; }
