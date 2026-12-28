@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.5] - 2026-12-28
+### Changed
+- The GitHub account is now `suspicious-goose` (it was `Legal-Copy7045`). The templates, tools and repository list use
+  the new name. Projects: change `uses: Legal-Copy7045/project-standards/...` to `suspicious-goose/...`; GitHub does
+  not redirect those lines after a rename.
+
 ## [1.7.4] - 2026-12-28
 ### Fixed
 - `goose-mark`: the goose has his original face back (eyes, cheek, nostril, feathers), with only the mouth and wing

@@ -22,4 +22,4 @@ jobs:
       contents: write
       pull-requests: write
       checks: read
-    uses: Legal-Copy7045/project-standards/.github/workflows/dependabot-automerge.yml@STANDARDS_SHA # v1.6.5
+    uses: suspicious-goose/project-standards/.github/workflows/dependabot-automerge.yml@STANDARDS_SHA # v1.6.5

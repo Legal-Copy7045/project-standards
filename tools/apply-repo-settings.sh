@@ -27,7 +27,7 @@
 # read-only by default; GitHub Pages published from GitHub Actions for the repositories in PAGES.
 set -uo pipefail
 
-OWNER="Legal-Copy7045"
+OWNER="suspicious-goose"
 REPOS=(gravity-controller Magic-bHAnds home-inventory MMM-KiaAccess HOA-Portal open-pitmaster watchgrapher radon-mitigation E-reader project-standards)
 SIGNING=(gravity-controller Magic-bHAnds)          # also get a release-signing environment limited to main
 PAGES=(watchgrapher E-reader)                      # also get GitHub Pages built by GitHub Actions (their installer
