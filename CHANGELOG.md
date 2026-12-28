@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.4] - 2026-12-28
+### Fixed
+- `goose-mark`: the goose has his original face back (eyes, cheek, nostril, feathers), with only the mouth and wing
+  lines thicker so they print. Stray marks are gone and every outline is smooth. The example print file is rebuilt.
+  Nothing changes for projects.
+
 ## [1.7.3] - 2026-12-28
 ### Fixed
 - `goose-mark`: after the first real print, the goose's mouth and wing lines are thicker, his far eye and nostril have
