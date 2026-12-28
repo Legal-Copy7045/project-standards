@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.3] - 2026-12-28
+### Fixed
+- `goose-mark`: after the first real print, the goose's mouth and wing lines are thicker, his far eye and nostril have
+  more room, and anything too fine for a 0.4 mm nozzle at 50 mm tall is gone, so no slits stay open. The example print
+  file is rebuilt. Nothing changes for projects.
+
 ## [1.7.2] - 2026-12-27
 ### Added
 - Global skill `goose-mark`: the owner's goose as print-ready outlines (whole, head, badge; four colors or one) with
