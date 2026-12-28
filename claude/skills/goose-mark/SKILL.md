@@ -14,15 +14,18 @@ description: Put the owner's goose (the suspicious goose in a fedora) on a 3D-pr
 ## Art (`art/`, 100 mm tall, outlines only, to scale to any size)
 | File | Use | Width / height | Smallest height (0.4 mm nozzle) |
 |---|---|---|---|
-| `goose.svg` | whole goose, 4 colors | 0.543 | 50 mm |
-| `goose-head.svg` | head and hat, 4 colors | 1.065 | 25 mm |
+| `goose.svg` | whole goose, 4 colors | 0.542 | 50 mm |
+| `goose-head.svg` | head and hat, 4 colors | 1.064 | 25 mm |
 | `goose-badge.svg` | head in a round badge, 4 colors | 1 | 30 mm |
 | `goose-lines.svg`, `goose-head-lines.svg`, `goose-badge-lines.svg` | the same, black areas only: one color, raised or engraved | same | same |
 
 Colors, also the shape ids: black `#141414`, white `#fffdf5`, orange `#ff8500`, gray `#9a9a9a`. In the color files, the
 black shape is the whole silhouette and the others lie on top of it. Default to the head: it stays readable when small.
-Below the smallest height, use a 0.2 mm nozzle or leave him out. At these
-heights every black line is at least 0.42 mm wide (checked against a real print, where thinner lines stayed open). Don't redraw, mirror or recolor him.
+Below the smallest height, use a 0.2 mm nozzle or leave him out. Don't redraw, mirror or recolor him.
+
+The mouth and wing lines are drawn wide enough for a 0.4 mm nozzle at 60 mm tall (thinner ones stayed open in a real
+print). The finest feather and brow points print a little short, and the white patch under his far eye may shrink to a
+dot or fill in: the owner accepts that and prefers it to a simplified face, so don't "fix" those.
 
 ## Three ways
 1. **Flush color** (best): 0.6 mm deep, on the face that prints against the bed. Only three layers change color, so
